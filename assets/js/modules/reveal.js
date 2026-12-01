@@ -66,7 +66,7 @@ export function splitLines(el) {
   el.dataset.splitDone = "1";
   const spans = el.querySelectorAll(".split-line > span");
   // Lines start below their mask; callers animate yPercent back to 0
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.gsap.set(spans, { yPercent: 105 });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.gsap.set(spans, { yPercent: 135 });
   return spans;
 }
 

@@ -168,7 +168,7 @@ function initMenu(lenis) {
   const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.inOut" } });
   tl.set(menu, { visibility: "visible" })
     .fromTo(slatEls, { scaleY: 0 }, { scaleY: 1, duration: 0.9, stagger: { each: 0.04, from: "start" } })
-    .fromTo(links, { yPercent: 110 }, { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.06 }, "-=0.35")
+    .fromTo(links, { yPercent: 140 }, { yPercent: 0, duration: 1, ease: "expo.out", stagger: 0.06 }, "-=0.35")
     .fromTo(nums, { opacity: 0 }, { opacity: 1, duration: 0.6, stagger: 0.06 }, "<0.2")
     .fromTo(meta, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: 0.08 }, "<");
 

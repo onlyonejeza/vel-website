@@ -179,7 +179,9 @@ em, .serif {
 
 /* Elements revealed by JS start hidden only when JS is running */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); }
-.js .split-line { overflow: hidden; display: block; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+/* Line masks: extra room below (descenders: g, y, p) and to the sides (italic overhang).
+   Negative margins cancel the padding so layout is unchanged. */
+.js .split-line { overflow: hidden; display: block; padding: 0 0.12em 0.26em; margin: 0 -0.12em -0.26em; }
 .js .split-line > span { display: block; }
 
 @media (prefers-reduced-motion: reduce) {

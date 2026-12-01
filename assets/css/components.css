@@ -150,7 +150,8 @@ button:hover .grooves i:nth-child(3) { transform: translateY(3px); }
   line-height: 0.98;
   letter-spacing: -0.055em;
 }
-.menu__text { overflow: hidden; display: block; padding-bottom: 0.08em; }
+/* Mask room: below for descenders, right for the tight-tracked last letter and the hover slide */
+.menu__text { overflow: hidden; display: block; padding: 0 0.4em 0.24em 0.12em; margin: 0 -0.4em -0.24em -0.12em; }
 .menu__text > span { display: block; transition: transform 0.6s var(--ease-out), color 0.4s; }
 .menu__num { flex: none; min-width: 2.6rem; font-size: var(--fs-xs); letter-spacing: 0; opacity: 0.5; font-variant-numeric: tabular-nums; transform: translateY(-1.8em); }
 .menu__link:hover .menu__text > span, .menu__link:focus-visible .menu__text > span { transform: translateX(0.18em); font-family: var(--font-serif); font-style: italic; letter-spacing: -0.03em; }
