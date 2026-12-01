@@ -186,7 +186,7 @@
 .compare__tag--after { right: 1rem; }
 @media (min-width: 768px) { .compare__stage { aspect-ratio: 16 / 9; } }
 @media (min-width: 1024px) {
-  .compare { grid-template-columns: 1fr 2fr; align-items: end; }
+  .compare { grid-template-columns: 1.15fr 1.85fr; align-items: end; }
   .compare__head { padding-bottom: 1rem; }
 }
 
@@ -472,7 +472,7 @@
 .form { display: grid; gap: 2rem; }
 .form__row { display: grid; gap: 2rem; }
 @media (min-width: 768px) { .form__row { grid-template-columns: 1fr 1fr; } }
-.field { position: relative; display: grid; }
+.field { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .field > label, .field__label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-soft); margin-bottom: 0.75rem; padding: 0; }
 fieldset.field { border: 0; min-width: 0; }
 fieldset.field::after { display: none; }
@@ -493,7 +493,8 @@ fieldset.field::after { display: none; }
 .field:focus-within::after { transform: scaleX(1); }
 .chips-select { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chips-select label { cursor: pointer; }
-.chips-select input { position: absolute; opacity: 0; pointer-events: none; }
+.chips-select label { position: relative; }
+.field .chips-select input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; pointer-events: none; }
 .chips-select span { display: inline-block; padding: 0.65rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-sm); transition: all 0.35s; }
 .chips-select input:checked + span { background: var(--teal-900); color: var(--ivory); border-color: var(--teal-900); }
 .chips-select input:focus-visible + span { outline: 1.5px solid var(--teal-900); outline-offset: 3px; }
