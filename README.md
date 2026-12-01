@@ -67,7 +67,7 @@ vel-website/
 **Type**
 - [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) for everything: clean, modern and naturally narrow.
 - [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) italic for single accent words.
-- Letter spacing is deliberately tight, from −0.012em for body text to −0.055em for display text. Uppercase labels stay close to 0, never wide.
+- Headlines are tightly tracked (down to −0.055em for display text). Body copy is −0.012em + 1.5px, so paragraphs have a little more air. Uppercase labels stay close to 0, never wide.
 
 **The mark** is rebuilt as a precise SVG (`assets/img/ui/vel-mark.svg`): two leaves cut from an equilateral triangle. Its animation (the leaves trading corners) is pure CSS and runs in the loader, page transitions, the 404 page and on hover.
 
