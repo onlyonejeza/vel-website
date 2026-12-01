@@ -218,13 +218,21 @@ export function setup() {
   // Hero title is split now so the intro can animate its lines
   splitLines(document.querySelector(".hero__title"));
   gsap.set("[data-hero-meta]", { opacity: 0, y: 24 });
+  // Start the hero as a small arch now, so it is already in that shape when the
+  // loader lifts. The intro then expands it to full screen.
+  gsap.set("[data-hero-media]", { clipPath: HERO_ARCH });
+  gsap.set(".hero__slide.is-active img", { scale: 1.35 });
 }
+
+const HERO_ARCH = "inset(14% 32% 14% 32% round 999px 999px 0px 0px)";
 
 export function intro() {
   const lines = document.querySelectorAll(".hero__title .split-line > span");
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-  tl.fromTo("[data-hero-media]", { clipPath: "inset(14% 32% 14% 32% round 999px 999px 0px 0px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", duration: 1.8, ease: "expo.inOut" })
-    .fromTo(".hero__slide.is-active img", { scale: 1.35 }, { scale: 1.12, duration: 2.2, ease: "expo.inOut" }, 0)
+  // Explicit start value: the browser normalises the stored inset() string,
+  // which would otherwise leave GSAP interpolating mismatched shapes.
+  tl.fromTo("[data-hero-media]", { clipPath: HERO_ARCH }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)", duration: 1.8, ease: "expo.inOut", delay: 0.25 })
+    .to(".hero__slide.is-active img", { scale: 1.12, duration: 2.2, ease: "expo.inOut" }, 0.25)
     .to(lines, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 1.0)
     .to("[data-hero-meta]", { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.3)
     .add(() => hero.start(), 1.9);

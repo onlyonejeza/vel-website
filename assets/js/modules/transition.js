@@ -30,11 +30,11 @@ function runLoader() {
 
   const loaded = new Promise((res) => (document.readyState === "complete" ? res() : window.addEventListener("load", res, { once: true })));
   const capped = Promise.race([loaded, new Promise((r) => setTimeout(r, 4500))]);
-  const minimum = new Promise((r) => setTimeout(r, 1900));
+  const minimum = new Promise((r) => setTimeout(r, 2400));
   const state = { n: 0 };
 
   gsap.to(state, {
-    n: 92, duration: 1.9, ease: "power2.out",
+    n: 92, duration: 2.4, ease: "power2.out",
     onUpdate: () => (count.textContent = String(Math.round(state.n)).padStart(3, "0")),
   });
 

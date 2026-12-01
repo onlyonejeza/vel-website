@@ -9,8 +9,8 @@
 .mark__big, .mark__small { transform-box: view-box; transform-origin: 50px 28.87px; }
 .mark.is-spinning .mark__big { animation: mark-big 1.1s var(--ease-in-out); }
 .mark.is-spinning .mark__small { animation: mark-small 1.1s var(--ease-in-out); }
-.mark.is-looping .mark__big { animation: mark-big-loop 2.6s var(--ease-in-out) infinite; }
-.mark.is-looping .mark__small { animation: mark-small-loop 2.6s var(--ease-in-out) infinite; }
+.mark.is-looping .mark__big { animation: mark-big-loop 3s var(--ease-in-out) infinite; }
+.mark.is-looping .mark__small { animation: mark-small-loop 3s var(--ease-in-out) infinite; }
 
 @keyframes mark-big { to { transform: rotate(-360deg); } }
 @keyframes mark-small { to { transform: rotate(360deg); } }
