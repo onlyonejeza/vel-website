@@ -45,7 +45,7 @@ vel-website/
 │   │   ├── pages/            One module per page (home, studio, services, work, project, contact)
 │   │   └── vendor/           GSAP 3.12.5, ScrollTrigger, Lenis 1.1.13 (self-hosted)
 │   └── img/
-│       ├── rooms/            Room photography (large + "-sm" mobile versions)
+│       ├── rooms/            Room photography (full, "-md" 1400px and "-sm" 800px versions)
 │       ├── services/         Detail shots for each layer
 │       └── ui/               Logo mark, favicon, material board
 └── scripts/
@@ -67,7 +67,7 @@ vel-website/
 **Type**
 - [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) for everything: clean, modern and naturally narrow.
 - [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) italic for single accent words.
-- Headlines are tightly tracked (down to −0.055em for display text). Body copy is −0.012em + 1.5px, so paragraphs have a little more air. Uppercase labels stay close to 0, never wide.
+- Headlines are tightly tracked (down to −0.055em for display text). Body copy is −0.3px. Uppercase labels stay close to 0, never wide.
 
 **The mark** is rebuilt as a precise SVG (`assets/img/ui/vel-mark.svg`): two leaves cut from an equilateral triangle. Its animation (the leaves trading corners) is pure CSS and runs in the loader, page transitions, the 404 page and on hover.
 
@@ -97,7 +97,7 @@ python3 -m http.server 8000
 - **Contact details, studios, socials:** `assets/js/data/site.js`. Every page and the footer read from here.
 - **Projects:** `assets/js/data/projects.js`. Add an object with a new `slug`, and it appears on Home (first five), Work and at `project.html?p=<slug>`.
 - **FAQ:** `assets/js/data/faqs.js`.
-- **New photos:** `scripts/optimise-image.sh ~/Downloads/photo.jpg assets/img/rooms/my-room 1600 900` creates `my-room.jpg` and `my-room-sm.jpg`.
+- **New photos:** `scripts/optimise-image.sh ~/Downloads/photo.jpg assets/img/rooms/my-room` creates `my-room.jpg` (full size), `my-room-md.jpg` (1400px) and `my-room-sm.jpg` (800px). Pages pick the right one per screen through `srcset`, so images are never enlarged. Use photos at least 1800px wide.
 
 ## Before launch: checklist
 

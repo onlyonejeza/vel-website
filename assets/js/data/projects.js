@@ -3,11 +3,15 @@
  * NOTE: these are sample projects illustrated with concept imagery.
  * Replace titles, copy, facts and photos with Vel's real projects before launch.
  */
-/** "rooms/ikoyi-dining" → large and small versions in assets/img */
-const img = (path) => ({
-  src: `assets/img/${path}.jpg`,
-  sm: `assets/img/${path}-sm.jpg`,
-});
+/** Wide (16:9) images are 2720px at full size; tall ones are about 1800px. */
+const WIDE = ["rooms/living-oak", "rooms/bedroom-walnut", "rooms/reception-olive", "rooms/shell-before", "rooms/shell-after", "ui/material-board"];
+
+/** "rooms/ikoyi-dining" → full, medium (1400w) and small (800w) versions, plus a srcset. */
+const img = (path) => {
+  const full = WIDE.includes(path) ? 2720 : path.startsWith("services/") ? 1760 : 1824;
+  const b = `assets/img/${path}`;
+  return { wide: WIDE.includes(path), src: `${b}.jpg`, md: `${b}-md.jpg`, sm: `${b}-sm.jpg`, srcset: `${b}-sm.jpg 800w, ${b}-md.jpg 1400w, ${b}.jpg ${full}w` };
+};
 
 export const projects = [
   {

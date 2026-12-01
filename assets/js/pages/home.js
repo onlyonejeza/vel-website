@@ -115,9 +115,9 @@ function workRows() {
     .map(
       (p, i) => `
       <li>
-        <a class="row" href="project.html?p=${p.slug}" data-img="${p.cover.sm}" data-cursor="view">
+        <a class="row" href="project.html?p=${p.slug}" data-img="${p.cover.md}" data-cursor="view">
           <span class="row__num">${String(i + 1).padStart(2, "0")}</span>
-          <span class="row__thumb frame"><img src="${p.cover.sm}" alt="" loading="lazy" /></span>
+          <span class="row__thumb frame"><img src="${p.cover.md}" srcset="${p.cover.srcset}" sizes="100vw" alt="" loading="lazy" /></span>
           <span class="row__title"><span>${p.title}</span></span>
           <span class="row__meta">${p.area}, ${p.city}<br><span class="muted">${typeLabel[p.type]} · ${p.year}</span></span>
           <span class="row__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg></span>

@@ -8,7 +8,7 @@ const { gsap, ScrollTrigger } = window;
 const card = (p) => `
   <a class="card" href="project.html?p=${p.slug}" data-type="${p.type}" data-cursor="view">
     <figure class="card__media frame">
-      <img src="${p.cover.src}" srcset="${p.cover.sm} 900w, ${p.cover.src} 1600w" sizes="(min-width: 1200px) 45vw, (min-width: 768px) 50vw, 100vw" alt="${p.title}: ${p.summary}" loading="lazy" />
+      <img src="${p.cover.md}" srcset="${p.cover.srcset}" sizes="${p.cover.wide ? "(min-width: 768px) 100vw, 225vw" : "(min-width: 1200px) 45vw, (min-width: 768px) 50vw, 100vw"}" alt="${p.title}: ${p.summary}" loading="lazy" />
     </figure>
     <div class="card__info">
       <h2 class="card__title">${p.title}</h2>

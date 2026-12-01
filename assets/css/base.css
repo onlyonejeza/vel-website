@@ -25,7 +25,7 @@
   --font-serif: "Instrument Serif", "Times New Roman", serif;
   --track-tight: -0.035em;
   --track-tighter: -0.05em;
-  --track-body: calc(-0.012em + 1.5px); /* body copy: +1.5px for air */
+  --track-body: -0.3px; /* body copy */
 
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
@@ -105,7 +105,7 @@ em, .serif {
 .t-3xl { font-size: var(--fs-3xl); line-height: 0.92; }
 .t-2xl { font-size: var(--fs-2xl); line-height: 1; letter-spacing: var(--track-tight); }
 .t-xl { font-size: var(--fs-xl); line-height: 1.12; letter-spacing: -0.03em; }
-.t-lg { font-size: var(--fs-lg); line-height: 1.45; letter-spacing: calc(-0.018em + 1.5px); }
+.t-lg { font-size: var(--fs-lg); line-height: 1.45; letter-spacing: var(--track-body); }
 .t-sm { font-size: var(--fs-sm); }
 
 /* Small uppercase labels: kept tight, per brand (no wide tracking) */

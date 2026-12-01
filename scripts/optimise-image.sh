@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Resize a source image into the two sizes the site uses (macOS `sips`, no installs needed).
-#   scripts/optimise-image.sh <source.jpg> <dest-without-extension> [large-width] [small-width]
-# Example: scripts/optimise-image.sh ~/Downloads/kitchen.jpg assets/img/rooms/lekki-kitchen 1600 900
+# Turn a source photo into the three sizes the site uses (macOS `sips`, no installs needed):
+#   <dest>.jpg (full size), <dest>-md.jpg (1400px wide) and <dest>-sm.jpg (800px wide).
+#   scripts/optimise-image.sh <source.jpg> <dest-without-extension>
+# Example: scripts/optimise-image.sh ~/Downloads/kitchen.jpg assets/img/rooms/lekki-kitchen
+# Use photos at least 1800px wide so large screens never show an enlarged (blurry) image.
 set -euo pipefail
-src="$1"; dest="$2"; large="${3:-1600}"; small="${4:-900}"
-sips -s format jpeg -s formatOptions 78 --resampleWidth "$large" "$src" --out "$dest.jpg" >/dev/null
-sips -s format jpeg -s formatOptions 74 --resampleWidth "$small" "$src" --out "$dest-sm.jpg" >/dev/null
-echo "$dest.jpg ($(du -k "$dest.jpg" | cut -f1)K), $dest-sm.jpg ($(du -k "$dest-sm.jpg" | cut -f1)K)"
+src="$1"; dest="$2"
+sips -s format jpeg -s formatOptions 84 "$src" --out "$dest.jpg" >/dev/null
+sips -s format jpeg -s formatOptions 84 --resampleWidth 1400 "$src" --out "$dest-md.jpg" >/dev/null
+sips -s format jpeg -s formatOptions 82 --resampleWidth 800 "$src" --out "$dest-sm.jpg" >/dev/null
+echo "Wrote $dest.jpg, $dest-md.jpg and $dest-sm.jpg"

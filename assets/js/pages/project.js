@@ -7,9 +7,9 @@ import { renderFooter } from "../modules/chrome.js";
 
 const { gsap } = window;
 
-const figure = (img, alt) => `
+const figure = (img, alt, sizes) => `
   <figure class="frame" data-clip>
-    <img src="${img.src}" srcset="${img.sm} 900w, ${img.src} 1600w" sizes="(min-width: 768px) 50vw, 100vw" alt="${alt}" loading="lazy" />
+    <img src="${img.md}" srcset="${img.srcset}" sizes="${sizes}" alt="${alt}" loading="lazy" />
   </figure>`;
 
 export function setup() {
@@ -23,7 +23,7 @@ export function setup() {
 
   document.querySelector("[data-project]").innerHTML = `
     <section class="project-hero tone-dark" data-tone="dark">
-      <img src="${p.cover.src}" srcset="${p.cover.sm} 900w, ${p.cover.src} 1600w" sizes="100vw" alt="${p.title}" data-project-img />
+      <img src="${p.cover.md}" srcset="${p.cover.srcset}" sizes="${p.cover.wide ? "(min-width: 1024px) 100vw, 200vh" : "(min-width: 1024px) 58vw, 82vh"}" alt="${p.title}" data-project-img />
       <div class="project-hero__shade"></div>
       <div class="project-hero__body shell">
         <p class="eyebrow" data-project-meta>${typeLabel[p.type]} · ${p.area}, ${p.city}</p>
@@ -54,14 +54,14 @@ export function setup() {
     </section>
 
     <section class="shell gallery" aria-label="Gallery">
-      ${p.gallery.map((g, n) => figure(g, `${p.title}, view ${n + 1}`)).join("")}
+      ${p.gallery.map((g, n) => figure(g, `${p.title}, view ${n + 1}`, g.wide ? "(min-width: 768px) 75vw, 225vw" : "(min-width: 768px) 33vw, 100vw")).join("")}
     </section>
 
     <section class="shell next-project">
       <p class="eyebrow">Next project</p>
       <a href="project.html?p=${next.slug}" data-cursor="view" data-cursor-label="Next">
         <span class="next-project__title">${next.title}</span>
-        <figure class="frame"><img src="${next.cover.sm}" alt="" loading="lazy" data-parallax="0.1" /></figure>
+        <figure class="frame"><img src="${next.cover.md}" srcset="${next.cover.srcset}" sizes="${next.cover.wide ? "(min-width: 1024px) 60vw, 225vw" : "(min-width: 1024px) 30vw, 100vw"}" alt="" loading="lazy" data-parallax="0.1" /></figure>
       </a>
     </section>
 
