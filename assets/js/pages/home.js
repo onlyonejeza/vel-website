@@ -1,9 +1,9 @@
 /**
  * Home page interactions.
  */
-import { projects, typeLabel } from "../data/projects.js";
-import { splitLines } from "../modules/reveal.js";
-import { initCompare } from "../modules/compare.js";
+import { projects, typeLabel } from "../data/projects.js?v=202612012126";
+import { splitLines } from "../modules/reveal.js?v=202612012126";
+import { initCompare } from "../modules/compare.js?v=202612012126";
 
 const { gsap, ScrollTrigger } = window;
 const mm = gsap.matchMedia();

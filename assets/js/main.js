@@ -3,18 +3,18 @@
  * Loads shared chrome, smooth scrolling, cursor and transitions,
  * then the script for the current page (body[data-page]).
  */
-import { renderChrome, initChrome } from "./modules/chrome.js";
-import { initTransitions, pageReady } from "./modules/transition.js";
-import { initCursor } from "./modules/cursor.js";
-import { initReveals } from "./modules/reveal.js";
+import { renderChrome, initChrome } from "./modules/chrome.js?v=202612012126";
+import { initTransitions, pageReady } from "./modules/transition.js?v=202612012126";
+import { initCursor } from "./modules/cursor.js?v=202612012126";
+import { initReveals } from "./modules/reveal.js?v=202612012126";
 
 const pages = {
-  home: () => import("./pages/home.js"),
-  studio: () => import("./pages/studio.js"),
-  services: () => import("./pages/services.js"),
-  work: () => import("./pages/work.js"),
-  project: () => import("./pages/project.js"),
-  contact: () => import("./pages/contact.js"),
+  home: () => import("./pages/home.js?v=202612012126"),
+  studio: () => import("./pages/studio.js?v=202612012126"),
+  services: () => import("./pages/services.js?v=202612012126"),
+  work: () => import("./pages/work.js?v=202612012126"),
+  project: () => import("./pages/project.js?v=202612012126"),
+  contact: () => import("./pages/contact.js?v=202612012126"),
 };
 
 function initSmoothScroll() {

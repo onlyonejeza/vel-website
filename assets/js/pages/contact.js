@@ -4,9 +4,9 @@
  * visitor's email app. To collect submissions instead, point the form at a service such
  * as Formspree and replace the submit handler in form() with a fetch call.
  */
-import { site } from "../data/site.js";
-import { faqs } from "../data/faqs.js";
-import { waLink } from "../modules/chrome.js";
+import { site } from "../data/site.js?v=202612012126";
+import { faqs } from "../data/faqs.js?v=202612012126";
+import { waLink } from "../modules/chrome.js?v=202612012126";
 
 const { gsap } = window;
 

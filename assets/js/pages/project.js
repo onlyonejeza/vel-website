@@ -1,9 +1,9 @@
 /**
  * Project page: renders one project from data, based on ?p=<slug>.
  */
-import { projects, findProject, typeLabel } from "../data/projects.js";
-import { splitLines } from "../modules/reveal.js";
-import { renderFooter } from "../modules/chrome.js";
+import { projects, findProject, typeLabel } from "../data/projects.js?v=202612012126";
+import { splitLines } from "../modules/reveal.js?v=202612012126";
+import { renderFooter } from "../modules/chrome.js?v=202612012126";
 
 const { gsap } = window;
 
